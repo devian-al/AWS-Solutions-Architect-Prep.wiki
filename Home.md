@@ -6,49 +6,24 @@ This Study guide will assist you prepare for your `AWS Certified Solutions Archi
 
 ## Exam Content Breakdown
 
-### Design Resilient Architectures 
+### Design Resilient Architectures - `Domain 1 - 30%`
+* Design a multi-tier architecture solution
+* Design highly available and/or fault-tolerant architectures
+* Design decoupling mechanisms using AWS services
+* Choose appropriate resilient storage
 
-`Domain 1 - 30%` 
+### Design High-Performing Architectures - `Domain 2 - 28%` 
+* Identify elastic and scalable **compute** solutions for a workload
+* Select high-performing and scalable **storage** solutions for a workload
+* Select high-performing **networking** solutions for a workload
+* Choose high-performing **database** solutions for a workload
 
-  1.1 - Design a multi-tier architecture solution
+### Design Secure Applications and Architectures - `Domain 3 - 24%` 
+* Design secure access to AWS resources
+* Design secure application tiers
+* Select appropriate data security options
 
-  1.2 - Design highly available and/or fault-tolerant architectures
-
-  1.3 - Design decoupling mechanisms using AWS services
-
-  1.4 - Choose appropriate resilient storage
-
-
-### Design High-Performing Architectures
-
-`Domain 2 - 28%` 
-
-  2.1 - Identify elastic and scalable **compute** solutions for a workload
-
-  2.2 - Select high-performing and scalable **storage** solutions for a workload
-
-  2.3 - Select high-performing **networking** solutions for a workload
-
-  2.4 - Choose high-performing **database** solutions for a workload
-
-
-### Design Secure Applications and Architectures 
-
-`Domain 3 - 24%` 
-
-  3.1 - Design secure access to AWS resources
-
-  3.2 - Design secure application tiers
-
-  3.3 - Select appropriate data security options
-
-
-### Domain 4: Design Cost-Optimized Architectures 
-
-`Domain 4 - 18%` 
-
-  4.1 - Identify cost-effective **storage** solutions
-
-  4.2 - Identify cost-effective **compute** and **database** services
-
-  4.3 - Design cost-optimized **network** architectures
+### Domain 4: Design Cost-Optimized Architectures - `Domain 4 - 18%` 
+* Identify cost-effective **storage** solutions
+* Identify cost-effective **compute** and **database** services
+* Design cost-optimized **network** architectures
