@@ -1,3 +1,0 @@
-Wha t
-is
-this
