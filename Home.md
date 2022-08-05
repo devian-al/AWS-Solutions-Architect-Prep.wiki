@@ -5,9 +5,8 @@ This Study guide will assist you prepare for your `AWS Certified Solutions Archi
 <a href="https://d1.awsstatic.com/training-and-certification/docs-sa-assoc/AWS-Certified-Solutions-Architect-Associate-Exam-Guide_v1.1_2019_08_27_FINAL.pdf">**The official AWS Solutions Architect - Associate (SAA-C02) exam guide**</a>
 
 ## Exam Content Breakdown
-![Screen Shot 2020-06-05 at 2 49 08 PM](https://user-images.githubusercontent.com/13093517/83912374-c2b87900-a73b-11ea-9691-b38383b43ff9.png)
 
-## Design Resilient Architectures 
+### Design Resilient Architectures 
 
 `Domain 1 - 30%` 
 
@@ -20,7 +19,7 @@ This Study guide will assist you prepare for your `AWS Certified Solutions Archi
   1.4 - Choose appropriate resilient storage
 
 
-## Design High-Performing Architectures
+### Design High-Performing Architectures
 
 `Domain 2 - 28%` 
 
@@ -33,7 +32,7 @@ This Study guide will assist you prepare for your `AWS Certified Solutions Archi
   2.4 - Choose high-performing **database** solutions for a workload
 
 
-## Design Secure Applications and Architectures 
+### Design Secure Applications and Architectures 
 
 `Domain 3 - 24%` 
 
@@ -44,7 +43,7 @@ This Study guide will assist you prepare for your `AWS Certified Solutions Archi
   3.3 - Select appropriate data security options
 
 
-## Domain 4: Design Cost-Optimized Architectures 
+### Domain 4: Design Cost-Optimized Architectures 
 
 `Domain 4 - 18%` 
 
