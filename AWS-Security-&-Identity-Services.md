@@ -65,7 +65,7 @@ An intelligent threat detection service. It analyzes billions of events across y
   - AWS Certificate Manager manages the renewal process for the certificates managed in ACM and used with ACM-integrated services.
   - You can import your own certificates into ACM, however you have to renew these yourself.
   - `Each ACM Certificate must include at least one fully qualified domain name (FQDN)`
-**Types of Certificates For Use With ACM**
+### **Types of Certificates For Use With ACM**
   - **Public certificates** 
     - ACM manages the renewal and deployment of public certificates used with ACM-integrated services.
     - You cannot install public ACM certificates directly on your website or application, only for integrated services.
@@ -76,7 +76,7 @@ An intelligent threat detection service. It analyzes billions of events across y
   - **CA certificates**
     - ACM private CA can issue certificates to identify private certificate authorities. These certificates allow CA administrators to create a private CA hierarchy, which provides strong security and restrictive access controls for the most-trusted root CA at the top of the trust chain, while allowing more permissive access and bulk certificate issuance for subordinate CAs lower in the chain.
 
-## AWS Secrets Manager?
+## AWS Secrets Manager
 - AWS Secrets Manager is an AWS service that makes it easier for you to manage secrets.
 - Secrets can be database credentials, passwords, third-party API keys, and even arbitrary text. You can store and control access to these secrets centrally by using the Secrets Manager console, the Secrets Manager command line interface (CLI), or the Secrets Manager API and SDKs.
 - In the past, when you created a custom application that retrieves information from a database, you typically had to embed the credentials (the secret) for accessing the database directly in the application. When it came time to rotate the credentials, you had to do much more than just create new credentials. You had to invest time to update the application to use the new credentials. Then you had to distribute the updated application. If you had multiple applications that shared credentials and you missed updating one of them, the application would break. 
@@ -85,20 +85,20 @@ An intelligent threat detection service. It analyzes billions of events across y
 - This helps ensure that the secret can't be compromised by someone examining your code, because the secret simply isn't there. 
 - Also, you can `configure Secrets Manager to automatically rotate the secret for you according to a schedule that you specify.` This enables you to replace long-term secrets with short-term ones, which helps to significantly reduce the risk of compromise.
 
-## AWS Resource Access Manager?
+## AWS Resource Access Manager
 - AWS Resource Access Manager (RAM) is a service that enables you to `easily and securely share AWS resources with any AWS account or within your AWS Organization.` You can share AWS Transit Gateways, Subnets, AWS License Manager configurations, and Amazon Route 53 Resolver rules resources with RAM.
 - Many organizations use multiple accounts to create administrative or billing isolation, and to limit the impact of errors as part of the AWS Organizations service.
 - RAM eliminates the need to create duplicate resources in multiple accounts, reducing the operational overhead of managing those resources in every single account you own. 
 - You can create resources centrally in a multi-account environment, and use RAM to share those resources across accounts in three simple steps create a Resource Share, specify resources, and specify accounts.
 - RAM is available at no additional charge.
 - 
-## AWS Directory Service?
+## AWS Directory Service
 - AWS Directory Service provides multiple ways to use Amazon Cloud Directory and Microsoft Active Directory (AD) with other AWS services. 
 - Directories store information about users, groups, and devices, and administrators use them to manage access to information and resources. 
 - AWS Directory Service provides multiple directory choices for customers who want to use existing Microsoft AD or Lightweight Directory Access Protocol (LDAP)–aware applications in the cloud. It also offers those same choices to developers who need a directory to manage users, groups, devices, and access.
 
-## AWS Organizations
-AWS Organizations is an account management service that enables you to consolidate multiple AWS accounts into an organization that you create and centrally manage.
+## AWS Organizations Simplified
+  AWS Organizations is an account management service that enables you to consolidate multiple AWS accounts into an organization that you create and centrally manage.
 
 ### AWS Organizations Key Details
 - Best practices is to use the root account to manage billing only with separate accounts used to deploy resources.
