@@ -29,11 +29,9 @@ IAM Policies are separated from the other entities above because they are not an
 
 ##  Priority Levels in IAM
 
-Explicit Deny: Denies access to a particular resource and this ruling cannot be overruled.
-
-Explicit Allow: Allows access to a particular resource so long as there is not an associated Explicit Deny.
-
-Default Deny (or Implicit Deny): IAM identities start off with no resource access. Access instead must be granted.
+`Explicit Deny` Denies access to a particular resource and this ruling cannot be overruled.
+`Explicit Allow` Allows access to a particular resource so long as there is not an associated Explicit Deny.
+`Default Deny (or Implicit Deny)` IAM identities start off with no resource access. Access instead must be granted.
 
 ## Access Analyser
 Access Analyzer helps you identify the resources in your organization and accounts, such as Amazon S3 buckets or IAM roles, shared with an external entity. This lets you identify unintended access to your resources and data, which is a security risk. Access Analyzer identifies resources shared with external principals by using logic-based reasoning to analyze the resource-based policies in your AWS environment. For each instance of a resource shared outside of your account, Access Analyzer generates a finding. Findings include information about the access and the external principal granted to it. You can review findings to determine if the access is intended and safe or if the access is unintended and a security risk. In addition to helping you identify resources shared with an external entity, you can use Access Analyzer findings to preview how your policy affects public and cross-account access to your resource before deploying resource permissions.
