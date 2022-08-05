@@ -30,7 +30,9 @@ IAM Policies are separated from the other entities above because they are not an
 ##  Priority Levels in IAM
 
 `Explicit Deny` Denies access to a particular resource and this ruling cannot be overruled.
+
 `Explicit Allow` Allows access to a particular resource so long as there is not an associated Explicit Deny.
+
 `Default Deny (or Implicit Deny)` IAM identities start off with no resource access. Access instead must be granted.
 
 ## Access Analyser
