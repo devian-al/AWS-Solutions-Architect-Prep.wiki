@@ -1,1 +1,1 @@
-Welcome to the aws-acyronyms wiki!
+This Study guide will assist you prepare for your `AWS Certified Solutions Architect - Associate exam`.
