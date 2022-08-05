@@ -1,4 +1,3 @@
-## CloudTrail
 - Actions taken by a user, role, or an AWS service in the AWS Management Console, AWS Command Line Interface, and AWS SDKs and APIs are recorded as events.
 - CloudTrail is enabled on your AWS account when you create it
 ### CloudTrail Simplified
