@@ -51,7 +51,7 @@
 - `Redshift Cross-database queries provide the ability to query across databases in a Redshift cluster, regardless of which database you are connected to.`
 - Available on Redshift RA3 node types at no additional cost.
 
-## Monitoring
+### Monitoring
 
 - Use the `database audit logging feature` to track information about authentication attempts, connections, disconnections, changes to database user definitions, and queries run in the database. The logs are stored in S3 buckets.
 - Redshift tracks events and retains information about them for a period of several weeks in your AWS account.
@@ -59,7 +59,7 @@
 - `Query/Load performance data` helps you monitor database activity and performance.
 - When you create a cluster, you can `optionally configure a CloudWatch alarm` to monitor the average percentage of disk space that is used across all of the nodes in your cluster, referred to as the default `disk space alarm`.
 
-## Security
+### Security
 
 - By default, an Amazon Redshift cluster is `only accessible to the AWS account that creates the cluster.`
 - `Use IAM to create user accounts and manage permissions` for those accounts to control cluster operations.
