@@ -74,6 +74,7 @@ S3 data can be encrypted both in transit and at rest.
 `Encryption At Rest` : When the immobile data sitting inside S3 is encrypted. If someone breaks into a server, they still won’t be able to access encrypted info within that server. Encryption at rest can be done either on the server-side or the client-side. The server-side is when S3 encrypts your data as it is being written to disk and decrypts it when you access it. The client-side is when you personally encrypt the object on your own and then upload it into S3 afterwards.
 
 You can encrypted on the AWS supported server-side in the following ways
+
 `S3 Managed Keys / SSE - S3 (server side encryption S3)` - when Amazon manages the encryption and decryption keys for you automatically. In this scenario, you concede a little control to Amazon in exchange for ease of use.
 
 `AWS Key Management Service / SSE - KMS` - when Amazon and you both manage the encryption and decryption keys together.
@@ -108,6 +109,7 @@ You can encrypted on the AWS supported server-side in the following ways
 
 ### S3 Event Notications
 The Amazon S3 notification feature enables you to receive and send notifications when certain events happen in your bucket. To enable notifications, you must first configure the events you want Amazon S3 to publish (new object added, old object deleted, etc.) and the destinations where you want Amazon S3 to send the event notifications. Amazon S3 supports the following destinations where it can publish events:
+
 `Amazon Simple Notification Service (Amazon SNS)` - A web service that coordinates and manages the delivery or sending of messages to subscribing endpoints or clients.
 
 `Amazon Simple Queue Service (Amazon SQS)`- SQS offers reliable and scalable hosted queues for storing messages as they travel between computers.
@@ -116,7 +118,8 @@ The Amazon S3 notification feature enables you to receive and send notifications
 
 ###  S3 and ElasticSearch
 - If you are using S3 to store log files, ElasticSearch provides full search capabilities for logs and can be used to search through data stored in an S3 bucket.
-- You can integrate your ElasticSearch domain with S3 and Lambda. In this setup, any new logs received by S3 will trigger an event notification to Lambda, which in turn will then run your application code on the new log data. After your code finishes processing, the data will be streamed into your ElasticSearch domain and be available for observation.
+- You can integrate your ElasticSearch domain with S3 and Lambda. 
+> In this setup, any new logs received by S3 will trigger an event notification to Lambda, which in turn will then run your application      code on the new log data. After your code finishes processing, the data will be streamed into your ElasticSearch domain and be available for observation.
 
 ### Maximizing S3 Read/Write Performance:
 - If the request rate for reading and writing objects to S3 is extremely high, you can use sequential date-based naming for your prefixes to improve performance. Earlier versions of the AWS Docs also suggested to use hash keys or random strings to prefix the object's name.  In such cases, the partitions used to store the objects will be better distributed and therefore will allow better read/write performance on your objects. 
@@ -125,14 +128,14 @@ The Amazon S3 notification feature enables you to receive and send notifications
 
 ### S3 Server Access Logging
 - Server access logging provides detailed records for the requests that are made to a bucket. Server access logs are useful for many applications. For example, access log information can be useful in security and access audits. It can also help you learn about your customer base and better understand your Amazon S3 bill. 
-- By default, logging is disabled. When logging is enabled, logs are saved to a bucket in the same AWS Region as the source bucket. 
+- `By default, logging is disabled` When logging is enabled, logs are saved to a bucket in the same AWS Region as the source bucket. 
 - Each access log record provides details about a single access request, such as the requester, bucket name, request time, request action, response status, and an error code, if relevant.
 - It works in the following way:
    - S3 periodically collecting access log records of the bucket you want to monitor
    - S3 then consolidates those records into log files
    - S3 finally uploads the log files to your secondary monitoring bucket as log objects
 
-### S3 Multipart Upload:
+### S3 Multipart Upload
 - Multipart upload allows you to upload a single object as a set of parts. Each part is a contiguous portion of the object's data. You can upload these object parts independently and in any order. 
 - Multipart uploads are recommended for files over 100 MB and is *the only way* to upload files over 5 GB. It achieves functionality by uploading your data in parallel to boost efficiency.
 - If transmission of any part fails, you can retransmit that part without affecting other parts. After all parts of your object are uploaded, Amazon S3 assembles these parts and creates the object.
@@ -144,7 +147,7 @@ The Amazon S3 notification feature enables you to receive and send notifications
 - You can use an AWS SDK to upload an object in parts. Alternatively, you can perform the same action via the AWS CLI.
 - You can also parallelize downloads from S3 using **byte-range fetches**. If there's a failure during the download, the failure is localized just to the specific byte range and not the whole object.
 
-### S3 Pre-signed URLs:
+### S3 Pre-signed URLs
 - All S3 objects are private by default, however the object owner of a private bucket with private objects can optionally share those objects with without having to change the permissions of the bucket to be public.
 - This is done by creating a pre-signed URL. Using your own security credentials, you can grant time-limited permission to download or view your private S3 objects.
 - When you create a pre-signed URL for your S3 object, you must do the following:
@@ -154,16 +157,16 @@ The Amazon S3 notification feature enables you to receive and send notifications
   - Specify the HTTP method (GET to download the object).
   - Specify the expiration date and time.
   
-- The pre-signed URLs are valid only for the specified duration and anyone who receives the pre-signed URL within that duration can then access the object.
+- >The pre-signed URLs are valid only for the specified duration and anyone who receives the pre-signed URL within that duration can then access the object.
 - The following diagram highlights how Pre-signed URLs work:
 
 ![Screen Shot 2020-06-09 at 8 20 53 PM](https://user-images.githubusercontent.com/13093517/84213482-c6773300-aa8e-11ea-84a1-3c17e14197bc.png)
 
-### S3 Select:
+### S3 Select
 - S3 Select is an Amazon S3 feature that is designed to pull out only the data you need from an object, which can dramatically improve the performance and reduce the cost of applications that need to access data in S3. 
 - Most applications have to retrieve the entire object and then filter out only the required data for further analysis. S3 Select enables applications to offload the heavy lifting of filtering and accessing data inside objects to the Amazon S3 service. 
 - As an example, let’s imagine you’re a developer at a large retailer and you need to analyze the weekly sales data from a single store, but the data for all 200 stores is saved in a new GZIP-ed CSV every day. 
   - Without S3 Select, you would need to download, decompress and process the entire CSV to get the data you needed. 
   - With S3 Select, you can use a simple SQL expression to return only the data from the store you’re interested in, instead of retrieving the entire object. 
 - By reducing the volume of data that has to be loaded and processed by your applications, S3 Select can improve the performance of most applications that frequently access data from S3 by up to 400% because you’re dealing with significantly less data.
-- You can also use S3 Select for Glacier.
+- You can also use `S3 Select for Glacier`.
