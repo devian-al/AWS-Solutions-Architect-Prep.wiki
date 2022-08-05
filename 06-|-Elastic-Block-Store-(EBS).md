@@ -57,3 +57,32 @@ An Amazon EBS volume is a durable, block-level storage device that you can attac
 
 - You cannot delete a snapshot of an EBS Volume that is used as the root device of a registered AMI. `If the original snapshot was deleted, then the AMI would not be able to use it as the basis to create new instances.` For this reason, AWS protects you from accidentally deleting the EBS Snapshot, since it could be critical to your systems. 
 > To delete an EBS Snapshot attached to a registered AMI, first remove the AMI, then the snapshot can be deleted.
+
+### EBS Root Device Storage
+- All AMI root volumes (where the EC2's OS is installed) are of two types `EBS-backed` or `Instance Store-backed`
+- When you delete an EC2 instance that was using an Instance Store-backed root volume, your root volume will also be deleted. Any additional or secondary volumes will persist however.
+- If you use an EBS-backed root volume, the root volume will not be terminated with its EC2 instance when the instance is brought offline. EBS-backed volumes are not temporary storage devices like Instance Store-backed volumes.
+- EBS-backed Volumes are launched from an AWS EBS snapshot, as the name implies
+- Instance Store-backed Volumes are launched from an AWS S3 stored template. They are ephemeral, so be careful when shutting down an instance!
+- Secondary instance stores for an instance-store backed root device must be installed during the original provisioning of the server. You cannot add more after the fact. However, you can add EBS volumes to the same instance after the server's creation.
+- With these drawbacks of Instance Store volumes, why pick one? Because they have a very high IOPS rate. So while an Instance Store can't provide data persistence, it can provide much higher IOPS compared to network attached storage like EBS. 
+- Further, Instance stores are ideal for temporary storage of information that changes frequently such as buffers, caches, scratch data, and other temporary content, or for data that is replicated across a fleet of instances, such as a load-balanced pool of web servers.
+
+`When to use one over the other?`
+  - Use EBS for DB data, critical logs, and application configs.
+  - Use instance storage for in-process data, noncritical logs, and transient application state.
+  - Use S3 for data shared between systems like input datasets and processed results, or for static data needed by each new system when launched.
+
+### EBS Encryption
+- EBS encryption offers a straight-forward encryption solution for EBS resources that doesn't require you to build, maintain, and secure your own key management infrastructure.
+- It uses AWS Key Management Service (AWS KMS) customer master keys (CMK) when creating encrypted volumes and snapshots. 
+- You can encrypt both the root device and secondary volumes of an EC2 instance. When you create an encrypted EBS volume and attach it to a supported instance type, `the following types of data are encrypted`
+
+        * Data at rest inside the volume
+        * All data moving between the volume and the instance
+        * All snapshots created from the volume
+        * All volumes created from those snapshots
+- EBS encrypts your volume with a data key using the AES-256 algorithm. 
+- Snapshots of encrypted volumes are naturally encrypted as well.
+     >Volumes restored from encrypted snapshots are also encrypted. You can only share unencrypted snapshots.
+- The old way of encrypting a root device was to create a snapshot of a provisioned EC2 instance. While making a copy of that snapshot, you then enabled encryption during the copy's creation. Finally, once the copy was encrypted, you then created an AMI from the encrypted copy and used to have an EC2 instance with encryption on the root device. Because of how complex this is, you can now simply encrypt root devices as part of the EC2 provisioning options.
