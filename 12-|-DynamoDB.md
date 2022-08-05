@@ -73,15 +73,15 @@ Amazon DynamoDB is a key-value and document database that delivers single-digit 
 ### Capacity Unit Consumption
 
 - CUC for Reads –  strongly consistent read request consumes one read capacity unit, while an eventually consistent read request consumes 0.5 of a read capacity unit.
-    - GetItem – reads a single item from a table.
-    - BatchGetItem – reads up to 100 items, from one or more tables.
-    - Query – reads multiple items that have the same partition key value.
-    - Scan – reads all of the items in a table
+    - `GetItem`– reads a single item from a table.
+    - `BatchGetItem` – reads up to 100 items, from one or more tables.
+    - `Query` – reads multiple items that have the same partition key value.
+    - `Scan`– reads all of the items in a table
 - CUC for Writes
-    - PutItem – writes a single item to a table.
-    - UpdateItem – modifies a single item in the table.
-    - DeleteItem – removes a single item from a table.
-    - BatchWriteItem – writes up to 25 items to one or more tables.
+    - `PutItem` – writes a single item to a table.
+    - `UpdateItem` – modifies a single item in the table.
+    - `DeleteItem` – removes a single item from a table.
+    - `BatchWriteItem` – writes up to 25 items to one or more tables.
 
 ### Throughput Management
 
@@ -163,4 +163,4 @@ A>pplications that require repeated reads against a large set of data. This will
     - One write capacity unit represents one write per second for an item up to 1 KB in size. If you need to write an item that is larger than 1 KB, DynamoDB will need to consume additional write capacity units.
 - Throttling prevents your application from consuming too many capacity units. 
     - DynamoDB can throttle read or write requests that exceed the throughput settings for a table, and can also throttle read requests exceeds for an index.
-    > When a request is throttled, it fails with an `HTTP 400 code (Bad Request)` and a `ProvisionedThroughputExceededException.`
+    > When a request is throttled, it fails with an `HTTP 400 code (Bad Request)` and a `ProvisionedThroughputExceededException`
