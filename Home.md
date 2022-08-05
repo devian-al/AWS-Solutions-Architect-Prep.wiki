@@ -7,7 +7,9 @@ This Study guide will assist you prepare for your `AWS Certified Solutions Archi
 ## Exam Content Breakdown
 ![Screen Shot 2020-06-05 at 2 49 08 PM](https://user-images.githubusercontent.com/13093517/83912374-c2b87900-a73b-11ea-9691-b38383b43ff9.png)
 
-## Design Resilient Architectures `Domain 1 - 30%` 
+## Design Resilient Architectures 
+
+>`Domain 1 - 30%` 
 
   1.1 - Design a multi-tier architecture solution
 
@@ -18,9 +20,9 @@ This Study guide will assist you prepare for your `AWS Certified Solutions Archi
   1.4 - Choose appropriate resilient storage
 
 
-## Design High-Performing Architectures `Domain 2 - 28%` 
+## Design High-Performing Architectures
 
-The background color should be `#ffffff` for light mode and `#0d1117` for dark mode.
+>`Domain 2 - 28%` 
 
   2.1 - Identify elastic and scalable **compute** solutions for a workload
 
@@ -31,7 +33,9 @@ The background color should be `#ffffff` for light mode and `#0d1117` for dark m
   2.4 - Choose high-performing **database** solutions for a workload
 
 
-## Design Secure Applications and Architectures `Domain 3 - 24%` 
+## Design Secure Applications and Architectures 
+
+>`Domain 3 - 24%` 
 
   3.1 - Design secure access to AWS resources
 
@@ -40,7 +44,9 @@ The background color should be `#ffffff` for light mode and `#0d1117` for dark m
   3.3 - Select appropriate data security options
 
 
-## Domain 4: Design Cost-Optimized Architectures `Domain 4 - 18%` 
+## Domain 4: Design Cost-Optimized Architectures 
+
+>`Domain 4 - 18%` 
 
   4.1 - Identify cost-effective **storage** solutions
 
