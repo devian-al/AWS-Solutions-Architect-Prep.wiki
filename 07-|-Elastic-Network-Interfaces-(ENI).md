@@ -17,8 +17,9 @@ An elastic network interface is a networking component that represents a virtual
   - When the instance is being launched (cold attach).
 - If an EC2 instance fails with ENI properly configured, you (or more likely,the code running on your behalf) can attach the network interface to a hot standby instance. Because ENI interfaces maintain their own private IP addresses, Elastic IP addresses, and MAC address, network traffic will begin to flow to the standby instance as soon as you attach the network interface on the replacement instance. Users will experience a brief loss of connectivity between the time the instance fails and the time that the network interface is attached to the standby instance, but no changes to the VPC route table or your DNS server are required.
 
-### Elastic Fabric Adapter
+### Elastic Fabric Adapter (EFA)
 - For instances that work with Machine Learning and High Performance Computing, use `EFA` 
-    - EFAs accelerate the work required from the above use cases. EFA provides lower and more consistent latency and higher throughput than the TCP transport traditionally used in cloud-based High Performance Computing systems. 
+    - EFAs accelerate the work required from the above use cases. 
+    - EFA provides `lower and more consistent latency and higher throughput `than the TCP transport traditionally used in cloud-based High Performance Computing systems. 
     - `EFA can also use OS-bypass (on linux only)` that will enable ML and HPC applications to interface with the Elastic Fabric Adaptor directly, rather than be normally routed to it through the OS. This gives it a huge performance increase.
     - You can enable a VPC flow log on your network interface to capture information about the IP traffic going to and from a network interface. 
