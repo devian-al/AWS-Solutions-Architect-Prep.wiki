@@ -75,7 +75,9 @@ S3 data can be encrypted both in transit and at rest.
 
 You can encrypted on the AWS supported server-side in the following ways
 `S3 Managed Keys / SSE - S3 (server side encryption S3)` - when Amazon manages the encryption and decryption keys for you automatically. In this scenario, you concede a little control to Amazon in exchange for ease of use.
+
 `AWS Key Management Service / SSE - KMS` - when Amazon and you both manage the encryption and decryption keys together.
+
 `Server Side Encryption w/ customer provided keys / SSE - C` - when I give Amazon my own keys that I manage. In this scenario, you concede ease of use in exchange for more control.
 
 ### S3 Versioning
@@ -93,7 +95,7 @@ You can encrypted on the AWS supported server-side in the following ways
 
 ### S3 Cross Region Replication
 - Cross region replication only work if versioning is enabled.
-- When cross region replication is enabled, no pre-existing data is transferred. Only new uploads into the original bucket are replicated. All subsequent updates are replicated.
+- _When cross region replication is enabled, no pre-existing data is transferred_. Only new uploads into the original bucket are replicated. All subsequent updates are replicated.
 - When you replicate the contents of one bucket to another, you can actually change the ownership of the content if you want. You can also change the storage tier of the new bucket with the replicated content.
 - When files are deleted in the original bucket (via a delete marker as versioning prevents true deletions), those deletes are not replicated.
 - <a href="https://aws.amazon.com/solutions/cross-region-replication-monitor/">Cross Region Replication Overview</a>
@@ -107,7 +109,9 @@ You can encrypted on the AWS supported server-side in the following ways
 ### S3 Event Notications
 The Amazon S3 notification feature enables you to receive and send notifications when certain events happen in your bucket. To enable notifications, you must first configure the events you want Amazon S3 to publish (new object added, old object deleted, etc.) and the destinations where you want Amazon S3 to send the event notifications. Amazon S3 supports the following destinations where it can publish events:
 `Amazon Simple Notification Service (Amazon SNS)` - A web service that coordinates and manages the delivery or sending of messages to subscribing endpoints or clients.
+
 `Amazon Simple Queue Service (Amazon SQS)`- SQS offers reliable and scalable hosted queues for storing messages as they travel between computers.
+
 `AWS Lambda` - AWS Lambda is a compute service where you can upload your code and the service can run the code on your behalf using the AWS infrastructure. You package up and upload your custom code to AWS Lambda when you create a Lambda function. The S3 event triggering the Lambda function also can serve as the code's input.
 
 ###  S3 and ElasticSearch
@@ -133,10 +137,10 @@ The Amazon S3 notification feature enables you to receive and send notifications
 - Multipart uploads are recommended for files over 100 MB and is *the only way* to upload files over 5 GB. It achieves functionality by uploading your data in parallel to boost efficiency.
 - If transmission of any part fails, you can retransmit that part without affecting other parts. After all parts of your object are uploaded, Amazon S3 assembles these parts and creates the object.
 - Possible reasons for why you would want to use Multipart upload:
-  - Multipart upload delivers the ability to begin an upload before you know the final object size.
-  - Multipart upload delivers improved throughput.
-  - Multipart upload delivers the ability to pause and resume object uploads.
-  - Multipart upload delivers quick recovery from network issues.
+   - Multipart upload delivers the ability to begin an upload before you know the final object size.
+   - Multipart upload delivers improved throughput.
+   - Multipart upload delivers the ability to pause and resume object uploads.
+   - Multipart upload delivers quick recovery from network issues.
 - You can use an AWS SDK to upload an object in parts. Alternatively, you can perform the same action via the AWS CLI.
 - You can also parallelize downloads from S3 using **byte-range fetches**. If there's a failure during the download, the failure is localized just to the specific byte range and not the whole object.
 
