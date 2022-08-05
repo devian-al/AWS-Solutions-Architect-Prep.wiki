@@ -1,4 +1,4 @@
-<details><summary> <h1>Identity Access Management (IAM)</h1></summary>
+<details><summary> <h1>Study Guide</h1></summary>
 <p>
 
 ***
