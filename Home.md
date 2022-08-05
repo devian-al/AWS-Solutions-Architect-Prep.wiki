@@ -9,7 +9,7 @@ This Study guide will assist you prepare for your `AWS Certified Solutions Archi
 
 ## Design Resilient Architectures 
 
->`Domain 1 - 30%` 
+`Domain 1 - 30%` 
 
   1.1 - Design a multi-tier architecture solution
 
@@ -22,7 +22,7 @@ This Study guide will assist you prepare for your `AWS Certified Solutions Archi
 
 ## Design High-Performing Architectures
 
->`Domain 2 - 28%` 
+`Domain 2 - 28%` 
 
   2.1 - Identify elastic and scalable **compute** solutions for a workload
 
@@ -35,7 +35,7 @@ This Study guide will assist you prepare for your `AWS Certified Solutions Archi
 
 ## Design Secure Applications and Architectures 
 
->`Domain 3 - 24%` 
+`Domain 3 - 24%` 
 
   3.1 - Design secure access to AWS resources
 
@@ -46,7 +46,7 @@ This Study guide will assist you prepare for your `AWS Certified Solutions Archi
 
 ## Domain 4: Design Cost-Optimized Architectures 
 
->`Domain 4 - 18%` 
+`Domain 4 - 18%` 
 
   4.1 - Identify cost-effective **storage** solutions
 
