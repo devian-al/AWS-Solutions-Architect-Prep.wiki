@@ -180,3 +180,44 @@ The Amazon S3 notification feature enables you to receive and send notifications
   - With S3 Select, you can use a simple SQL expression to return only the data from the store you’re interested in, instead of retrieving the entire object. 
 - By reducing the volume of data that has to be loaded and processed by your applications, S3 Select can improve the performance of most applications that frequently access data from S3 by up to 400% because you’re dealing with significantly less data.
 - You can also use `S3 Select for Glacier`.
+
+## Networking
+- `Hosted-style access`
+  - Amazon S3 routes any virtual hosted–style requests to the US East (N. Virginia) region by default if you use the endpoint s3.amazonaws.com, instead of the region-specific endpoint.
+  - **Format**:
+    - http://bucket.s3.amazonaws.com
+    - http://bucket.s3-aws-region.amazonaws.com
+    - Path-style access
+- `Path-style URL`
+  - the endpoint you use must match the Region in which the bucket resides.
+  - **Format**:
+    - US East (N. Virginia) Region endpoint, http://s3.amazonaws.com/bucket
+    - Region-specific endpoint, http://s3-aws-region.amazonaws.com/bucket
+    - Customize S3 URLs with CNAMEs – the bucket name must be the same as the CNAME.
+- Amazon S3 Transfer Acceleration enables fast, easy, and secure transfers of files over long distances between your client and an S3 bucket. It takes advantage of Amazon CloudFront’s globally distributed edge locations.
+- Transfer Acceleration cannot be disabled, and can only be suspended.
+- Transfer Acceleration URL is: bucket.s3-accelerate.amazonaws.com
+
+## Security 
+- Policies contain the following:
+  - `Resources` – buckets and objects
+  - `Actions` – set of operations
+  - `Effect` – can be either allow or deny. Need to explicitly grant allow to a resource.
+  - `Principal` – the account, service or user who is allowed access to the actions and resources in the statement.
+- **Resource Based Policies**
+  - ***Bucket Policies***
+    - Provides centralized access control to buckets and objects based on a variety of conditions, including S3 operations, requesters, resources, and aspects of the request (e.g., IP address).
+    - Can either add or deny permissions across all (or a subset) of objects within a bucket.
+    - IAM users need additional permissions from root account to perform bucket operations.
+    - Bucket policies are limited to 20 KB in size.
+  - ***Access Control Lists***
+    - A list of grants identifying grantee and permission granted.
+    - ACLs use an `S3–specific XML schema`.
+    - You can grant permissions only to other AWS accounts, not to users in your account.
+    - You cannot grant conditional permissions, nor explicitly deny permissions.
+    - Object ACLs are limited to 100 granted permissions per ACL.
+    - The only recommended use case for the bucket ACL is to grant write permissions to the **S3 Log Delivery group**
+  - ***User Policies***
+    - AWS IAM (see AWS Security and Identity Services)
+      - IAM User Access Keys
+      - Temporary Security Credentials
