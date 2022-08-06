@@ -1,4 +1,3 @@
-# Elastic Block Store & File Store (EBS | EFS)
 ## Elastic Block Store (EBS)
 
 ### EBS Simplified
@@ -53,16 +52,17 @@ An Amazon EBS volume is a durable, block-level storage device that you can attac
 | Amazon EBS Multi-attach | Not supported | Supported | Supported | Supported | Supported |
 
 **HDD**
-|  | Throughput Optimized HDD | Cold HDD |  |  |  |
-|---|---|---|:---:|:---:|:---:|
-| Volume type | st1 | sc1 |  |  |  |
-| Durability | 99.8% - 99.9% durability (0.1% - 0.2% annual failure rate) | 99.8% - 99.9% durability (0.1% - 0.2% annual failure rate) |  |  |  |
-| Use cases | Big data Data warehouses Log processing | Throughput-oriented storage for data that is infrequently accessed Scenarios where the lowest storage cost is important |  |  |  |
-| Volume size | 125 GiB - 16 TiB | 125 GiB - 16 TiB  |  |  |  |
-| Max IOPS per volume (1 MiB I/O) | 500 | 250 |  |  |  |
-| Max throughput per volume | 500 MiB/s | 250 MiB/s |  |  |  |
-| Amazon EBS Multi-attach | Not supported | Not supported |  |  |  |
-| Boot volume | Not supported | Not supported |  |  |  |
+**HDD**
+|  | Throughput Optimized HDD | Cold HDD | 
+|---|---|---|
+| Volume type | st1 | sc1 | 
+| Durability | 99.8% - 99.9% durability (0.1% - 0.2% annual failure rate) | 99.8% - 99.9% durability (0.1% - 0.2% annual failure rate) | 
+| Use cases | Big data Data warehouses Log processing | Throughput-oriented storage for data that is infrequently accessed Scenarios where the lowest storage cost is important |
+| Volume size | 125 GiB - 16 TiB | 125 GiB - 16 TiB  | 
+| Max IOPS per volume (1 MiB I/O) | 500 | 250 | 
+| Max throughput per volume | 500 MiB/s | 250 MiB/s |  
+| Amazon EBS Multi-attach | Not supported | Not supported | 
+| Boot volume | Not supported | Not supported |  
 
 
 
