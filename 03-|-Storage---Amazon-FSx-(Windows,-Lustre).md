@@ -1,4 +1,4 @@
-## Amazon FSx for Windows Simplified
+# Amazon FSx for Windows Simplified
 Amazon FSx for Windows File Server provides a fully managed native Microsoft File System.
 
 ## Key Details
