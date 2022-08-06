@@ -1,8 +1,9 @@
 ### S3 Simplified
 S3 provides developers and IT teams with secure, durable, and highly-scalable object storage. Object storage, as opposed to block storage, is a general term that refers to data composed of three things:
-  1.) the data that you want to store
-  2.) an expandable amount of metadata
-  3.) a unique identifier so that the data can be retrieved 
+
+  1. the data that you want to store
+  2. an expandable amount of metadata
+  3. a unique identifier so that the data can be retrieved 
 
 This makes it a perfect candidate to host files or directories and a poor candidate to host databases or operating systems. The following table highlights key differences between object and block storage:
 
@@ -11,18 +12,18 @@ This makes it a perfect candidate to host files or directories and a poor candid
 Data uploaded into S3 is spread across multiple files and facilities. The files uploaded into S3 have an upper-bound of 5TB per file and the number of files that can be uploaded is virtually limitless. S3 buckets, which contain all files, are named in a universal namespace so uniqueness is required. All successful uploads will return an HTTP 200 response.
 
 ### S3 Key Details
-- Objects (regular files or directories) are stored in S3 with a key, value, version ID, and metadata. They can also contain torrents and sub resources for access control lists which are basically permissions for the object itself.
+- `Objects` (regular files or directories) are stored in S3 with a key, value, version ID, and metadata. 
+- They can also contain torrents and sub resources for access control lists which are basically permissions for the object itself.
 - The data consistency model for S3 ensures immediate read access for new objects after the initial PUT requests. These new objects are introduced into AWS for the first time and thus do not need to be updated anywhere so they are available immediately.
-- The data consistency model for S3 also ensures immediate read access for PUTS and DELETES of already existing objects, <a href="https://aws.amazon.com/fr/about-aws/whats-new/2020/12/amazon-s3-now-delivers-strong-read-after-write-consistency-automatically-for-all-applications/">since Decembre 2020</a>.
+- `The data consistency model for S3 also ensures immediate read access for PUTS and DELETES of already existing objects`, <a href="https://aws.amazon.com/fr/about-aws/whats-new/2020/12/amazon-s3-now-delivers-strong-read-after-write-consistency-automatically-for-all-applications/">since Decembre 2020</a>.
 - Amazon guarantees 99.999999999% (or 11 9s) durability for all S3 storage classes except its Reduced Redundancy Storage class.
 - S3 comes with the following main features:
-
-> tiered storage and pricing variability
-> lifecycle management to expire older content
-> versioning for version control
-> encryption for privacy
-> MFA deletes to prevent accidental or malicious removal of content
-> access control lists & bucket policies to secure the data
+  - tiered storage and pricing variability
+  - lifecycle management to expire older content
+  - versioning for version control
+  - encryption for privacy
+  - MFA deletes to prevent accidental or malicious removal of content
+  - access control lists & bucket policies to secure the data
 
 ### S3 charges by
 
@@ -38,9 +39,10 @@ Data uploaded into S3 is spread across multiple files and facilities. The files 
 - By default, all newly created buckets are private.
 - S3 can be configured to create access logs which can be shipped into another bucket in the current account or even a separate account all together. This makes it easy to monitor who accesses what inside S3.
 - There are 3 different ways to share S3 buckets across AWS accounts:
-*     For programmatic access only, use IAM & Bucket Policies to share entire buckets
-*     For programmatic access only, use ACLs & Bucket Policies to share objects
-*     For access via the console & the terminal, use cross-account IAM roles
+
+ > For programmatic access only, use IAM & Bucket Policies to share entire buckets
+ > For programmatic access only, use ACLs & Bucket Policies to share objects
+ > For access via the console & the terminal, use cross-account IAM roles
 
 - S3 is a great candidate for static website hosting. When you enable static website hosting for S3 you need both an index.html file and an error.html file. Static website hosting creates a website endpoint that can be accessed via the internet.
 - When you upload new files and have versioning enabled, they will not inherit the properties of the previous version. 
