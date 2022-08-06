@@ -1,24 +1,23 @@
-### ElastiCache Simplified
+## ElastiCache Simplified
 The ElastiCache service makes it easy to deploy, operate, and scale an in-memory cache in the cloud. It helps you boost the performance of your existing databases by retrieving data from high throughput and low latency in-memory data stores.
 
-### ElastiCache Key Details
+## ElastiCache Key Details
 - The service is great for improving the performance of web applications by allowing you to receive information locally instead of relying solely on relatively distant DBs.
 - Amazon ElastiCache offers following fully managed engines;
     - Redis 
     - Memcached 
-    for the most demanding applications that require sub-millisecond response times.
 - For data that doesn’t change frequently and is often asked for, it makes a lot of sense to cache said data rather than querying it from the database.
 - Common configurations that improve DB performance include introducing read replicas of a DB primary and inserting a caching layer into the storage architecture. 
 - `MemcacheD is for simple caching purposes with horizontal scaling and multi-threaded performance, but if you require more complexity for your caching environment then choose Redis.`
 - Another advantage of using ElastiCache is that by caching query results, you pay the price of the DB query only once without having to re-execute the query unless the data changes.
 - Amazon ElastiCache can scale-out, scale-in, and scale-up to meet fluctuating application demands. Write and memory scaling is supported with sharding. Replicas provide read scaling.
+
 ### Components
 - **ElastiCache Nodes**
-
     - A node is a fixed-size chunk of secure, network-attached RAM. A node can exist in isolation from or in some relationship to other nodes.
     - Every node within a cluster is the same instance type and runs the same cache engine. Each cache node has its own Domain Name Service (DNS) name and port.
 - If a maintenance event is scheduled for a given week, it will be initiated and completed at some point during the 60 minute maintenance window you specify.
-- Elasticache can be used for storing session state.
+-` Elasticache can be used for storing session state.`
 
 ## ElastiCache Redis
     
@@ -69,11 +68,13 @@ You can use backup and restore to migrate to Redis (cluster mode enabled) and re
 ### Redis Security
 
 - ElastiCache for Redis node `access is restricted to applications running on whitelisted EC2 instances`. 
-- You can control access of your cluster by using subnet groups or security groups. `By default, network access to your clusters is turned off.`
-- `By default, all new ElastiCache for Redis clusters are launched in a VPC environment.` 
+- You can control access of your cluster by using subnet groups or security groups. 
+- `By default`
+  - network access to your clusters is turned off.
+  - all new ElastiCache for Redis clusters are launched in a VPC environment.
 - `Use subnet groups to grant cluster access from Amazon EC2 instances running on specific subnets.`
 - ElastiCache for Redis `supports TLS and in-place encryption for nodes running specified versions of the ElastiCache for Redis engine.`
-- You can use your own `customer managed customer master keys (CMKs) in AWS Key Management Service to encrypt data at rest in ElastiCache for Redis.`
+- You can use your own `customer managed customer master keys (CMKs)` in AWS Key Management Service to encrypt data at rest in ElastiCache for Redis.
 
 ### Redis Backups
 
@@ -82,7 +83,7 @@ You can use backup and restore to migrate to Redis (cluster mode enabled) and re
 
 ### Global Datastore
 
-- A new feature that provides fully managed, secure cross-region replication. 
+- A new feature that provides fully managed, `secure cross-region replication`. 
 > You can now write to your ElastiCache for Redis cluster in one region and have the data available for reading in two other cross-region replica clusters.
 - In the unlikely event of regional degradation, one of the healthy cross-region replica clusters can be promoted to become the primary cluster with full read/write capabilities.
 
@@ -121,12 +122,12 @@ You can use backup and restore to migrate to Redis (cluster mode enabled) and re
 
 ### Caching Strategies
 
- - Lazy Loading – a caching strategy that loads data into the cache only when necessary.
+ - `Lazy Loading` – a caching strategy that loads data into the cache only when necessary.
     - Only requested data is cached.
     - Node failures are not fatal.
     - There is a cache miss penalty.
     - Stale data.
-- Write Through – adds data or updates data in the cache whenever data is written to the database.
+- `Write Through` – adds data or updates data in the cache whenever data is written to the database.
     - Data in the cache is never stale.
     - `Write penalty vs. Read penalty. Every write involves two trips: A write to the cache and a write to the database.`
     - Missing data.
@@ -140,7 +141,6 @@ You can use backup and restore to migrate to Redis (cluster mode enabled) and re
     -When you scale your Memcached cluster up or down, you must create a new cluster. Memcached clusters always start out empty unless your application populates it.
 
 ### Monitoring
-
 - The service continuously monitors the health of your instances. In case a node experiences failure or a prolonged degradation in performance, ElastiCache will automatically restart the node and associated processes.
 - ElastiCache provides both host-level metrics and metrics that are specific to the cache engine software. These metrics are measured and published for each Cache node in 60-second intervals.
 - Monitor events with ElastiCache Events. When significant events happen on a cache cluster, including failure to add a node, success in adding a node, the modification of a security group, and others, ElastiCache sends a notification to a specific SNS topic.
