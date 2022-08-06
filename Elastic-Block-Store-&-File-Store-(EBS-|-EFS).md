@@ -52,7 +52,6 @@ An Amazon EBS volume is a durable, block-level storage device that you can attac
 | Amazon EBS Multi-attach | Not supported | Supported | Supported | Supported | Supported |
 
 **HDD**
-**HDD**
 |  | Throughput Optimized HDD | Cold HDD | 
 |---|---|---|
 | Volume type | st1 | sc1 | 
