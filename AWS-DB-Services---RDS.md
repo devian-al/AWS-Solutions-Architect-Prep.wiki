@@ -1,5 +1,27 @@
-### RDS Multi-AZ
-- Disaster recovery in AWS always looks to ensure standby copies of resources are maintained in a separate geographical area. This way, if a disaster (natural disaster, political conflict, etc.) ever struck where your original resources are, the copies would be unaffected.
+## Relational Database Service Simplified
+RDS is a managed service that makes it easy to set up, operate, and scale a relational database in AWS. It provides cost-efficient and resizable capacity while automating or outsourcing time-consuming administration tasks such as hardware provisioning, database setup, patching and backups.
+
+### RDS Key Details
+- RDS comes in six different flavors
+  - SQL Server
+  - Oracle
+  - MySQL Server
+  - PostgreSQL
+  - MariaDB
+  - Aurora
+- Think of RDS as the DB engine in which various DBs sit on top of.
+- RDS has two key features when scaling out
+  - `Read replication for improved performance`
+  - `Multi-AZ for high availability`
+- In the database world, `Online Transaction Processing (OLTP)` differs from `Online Analytical Processing (OLAP)` in terms of the type of querying that you would do. OLTP serves up data for business logic that ultimately composes the core functioning of your platform or application. OLAP is to gain insights into the data that you have stored in order to make better strategic decisions as a company.
+- RDS runs on virtual machines, but you do not have access to those machines. You cannot SSH into an RDS instance so therefore you cannot patch the OS. This means that AWS  is responsible for the security and maintenance of RDS. You can provision an EC2 instance as a database if you need or want to manage the underlying server yourself, but not with an RDS engine.
+- Just because you cannot access the VM directly, it does not mean that RDS is serverless. There is Aurora serverless however (explained below) which serves a niche purpose.
+- `SQS queues can be used to store pending database writes if your application is struggling under a high write load.` These writes can then be added to the database when the database is ready to process them. Adding more IOPS will also help, but this alone will not wholly eliminate the chance of writes being lost. A queue however ensures that writes to the DB do not become lost.
+
+
+## RDS Multi-AZ
+- Disaster recovery in AWS always looks to ensure standby copies of resources are maintained in a separate geographical area. 
+  - This way, if a disaster (natural disaster, political conflict, etc.) ever struck where your original resources are, the copies would be unaffected.
 - When you provision a Multi-AZ DB Instance, Amazon RDS automatically creates `a primary DB instance and synchronously replicates the data to a standby instance in a different Availability Zone (AZ)`. 
   > Each AZ runs on its own physically distinct, independent infrastructure, and is engineered to be highly reliable.
 - With a Multi-AZ configuration, EC2 connects to its RDS data store using a DNS address masked as a connection string. 
@@ -11,7 +33,7 @@
 - With a Multi-AZ RDS configuration, `backups are taken from the standby`.
 
 
-### RDS Read Replicas
+## RDS Read Replicas
 - Read Replication is exclusively used for performance enhancement.
 - With a Read Replica configuration, EC2 connects to the RDS backend using a DNS address and every `write that is received by the master database is also passed onto a DB secondary so that it becomes a perfect copy of the master`. This has the overall effect of reducing the number of transactions on the master because the secondary DBs can be queried for the same data. 
 > However, if the master DB were to fail, there is no automatic failover. You would have to manually create a new connection string to sync with one of the read replicas so that it becomes a master on its own. Then you’d have to update your EC2 instances to point at the read replica. You can have up to five copies of your master DB with read replication.
@@ -24,9 +46,7 @@
 > ***The caveat*** for Read Replicas is that they are subject to small amounts of replication lag. 
 This is because they might be missing some of the latest transactions as they are not updated as quickly as primaries. Application designers need to consider which queries have tolerance to slightly stale data. Those queries should be executed on the read replica, while those demanding completely up-to-date data should run on the primary node.
 
-
-
-### RDS Backups
+## RDS Backups
 - When it comes to RDS, there are two kinds of backups
   - automated backups
   - database snapshots
@@ -36,7 +56,7 @@ This is because they might be missing some of the latest transactions as they ar
    - When you perform a DB recovery, RDS will first choose the most recent daily backup and apply the relevant transaction logs from that day. 
    - Within the set retention period, this gives you the ability to do a point in time recovery down to the precise second.
 
->Automated backups are enabled by default. The backup data is stored freely up to the size of your actual database (so for every GB saved in RDS, that same amount will freely be stored in S3 up until the GB limit of the DB). Backups are taken within a defined window so latency might go up as storage I/O is suspended in order for the data to be backed up.
+>Automated backups are enabled by default. The backup data is stored freely up to the size of your actual database (so for every GB saved in RDS, that same amount will freely be stored in S3 up until the GB limit of the DB). `Backups are taken within a defined window so latency might go up as storage I/O is suspended in order for the data to be backed up.`
    - With automated backups, `when DB is deleted the backed up data in S3 is wiped clean along with the RDS engine.` This is why you are asked if you want to take a final snapshot of your DB when you go to delete it.
 
 #### DB snapshots
@@ -47,9 +67,7 @@ This is because they might be missing some of the latest transactions as they ar
 
 ### RDS Security
 - You can authenticate to your DB instance using IAM database authentication.
-
-#### `IAM database authentication works with MySQL and PostgreSQL`
-
+ `IAM DB authentication works with MySQL and PostgreSQL`
 - With this authentication method, you don't need to use a password when you connect to a DB instance. Instead, you use `an authentication token.` 
     - An authentication token is a unique string that Amazon RDS generates on request
     - `Authentication tokens have a lifetime of 15 minutes.` You don't need to store user credentials in the database because authentication is `managed externally using IAM.`
@@ -61,7 +79,7 @@ This is because they might be missing some of the latest transactions as they ar
 - After your data is encrypted, Amazon RDS handles authentication of access and decryption of your data transparently with a minimal impact on performance. `You don't need to modify your database client applications to use encryption. `
 - Amazon RDS encryption is currently available for all database engines and storage types. However, `you need to ensure that the underlying instance type supports DB encryption`.
     - >You can only enable encryption for an Amazon RDS DB instance when you create it, not after the DB instance is created and 
-DB instances that are encrypted can't be modified to disable encryption. 
+`DB instances that are encrypted can't be modified to disable encryption.`
 
 ### RDS Enhanced Monitoring
 - RDS comes with an Enhanced Monitoring feature. 
