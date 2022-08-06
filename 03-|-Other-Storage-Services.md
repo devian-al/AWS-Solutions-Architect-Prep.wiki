@@ -1,6 +1,6 @@
-## Snowball
+# Snowball
 
-### Snowball Simplified
+## Snowball Simplified
 Snowball is a giant physical disk that is used for migrating high quantities of data into AWS. It is a peta-byte scale data transport solution. Using a large disk like Snowball helps to circumvent common large scale data transfer problems such as high network costs, long transfer times, and security concerns. Snowballs are extremely secure by design and once the data transfer is complete, the snowballs are wiped clean of your data.
 
 ### Snowball Key Details
@@ -16,9 +16,9 @@ Snowball is a giant physical disk that is used for migrating high quantities of 
 - Snowball Edge is a specific type of Snowball that comes with both compute *and* storage capabilities via AWS Lambda and specific EC2 instance types. This means you can run code within your snowball while your data is en route to an Amazon data center. This enables support of local workloads in remote or offline locations and as a result, Snowball Edge does not need to be limited to a data transfer service. An interesting use case is with airliners. Planes sometimes fly with snowball edges onboard so they can store large amounts of flight data and compute necessary functions for the plane’s own systems. Snowball Edges can also be clustered locally for even better performance.
 - Snowmobile is an exabyte-scale data transfer solution. It is a data transport solution for 100 petabytes of data and is contained within a 45-foot shipping container hauled by a semi-truck. This massive transfer makes sense if you want to move your entire data center with years of data into the cloud.
 
-## Storage Gateway
+# Storage Gateway
 
-### Storage Gateway Simplified
+## Storage Gateway Simplified
 Storage Gateway is a service that connects on-premise environments with cloud-based storage in order to seamlessly and securely integrate an on-prem application with a cloud storage backend. and Volume Gateway as a way of storing virtual hard disk drives in the cloud. 
 
 
@@ -42,14 +42,14 @@ Storage Gateway is a service that connects on-premise environments with cloud-ba
   - In the following diagram of a Cached Volume architecture, the most frequently accessed data is served to the user from the Storage Area Network, Network Attached, or Direct Attached Storage within your data center. S3 serves the rest of the data from AWS.
   - ![Screen Shot 2020-06-08 at 5 17 02 PM](https//user-images.githubusercontent.com/13093517/84081406-e5e95f80-a9ab-11ea-82d2-8bd1a53876ba.png)
 
-## AWS Transfer Family
+# AWS Transfer Family
 - AWS Transfer Family is a secure transfer service for moving files into and out of AWS storage services, such as Amazon S3 and Amazon EFS.
 - With Transfer Family, you do not need to run or maintain any server infrastructure of your own.
 - You can provision a Transfer Family server with multiple protocols (SFTP, FTPS, FTP).
 
 ![](https://d1.awsstatic.com/cloud-storage/product-page-diagram_AWS-Transfer-Family_HIW-Diagram.4af0b3b19477f22bc7e37995c43cf833b6db0ce9.png)
 
-**Benefits**
+## Benefits
 - Fully managed service and scales in real time.
 - You `don’t need to modify your applications` or run any file transfer protocol infrastructure.
 - Supports up to 3 Availability Zones and is backed by an auto scaling, redundant fleet for your connection and transfer requests.
