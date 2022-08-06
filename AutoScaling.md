@@ -1,4 +1,4 @@
-### Auto Scaling Simplified
+## Auto Scaling Simplified
 AWS Auto Scaling lets you build scaling plans that automate how groups of different resources respond to changes in demand. You can optimize availability, costs, or a balance of both. AWS Auto Scaling automatically creates all of the scaling policies and sets targets for you based on your preference. 
 
 ### Auto Scaling Key Details
@@ -13,7 +13,7 @@ AWS Auto Scaling lets you build scaling plans that automate how groups of differ
 - You can specify your launch configuration with multiple Auto Scaling groups. However, you can only specify one launch configuration for an Auto Scaling group at a time.
 - `You cannot modify a launch configuration after you've created it.` If you want to change the launch configuration for an Auto Scaling group, you must create a new launch configuration and update your Auto Scaling group to inherit this new launch configuration.
 
-### Amazon EC2 Auto Scaling
+## Amazon EC2 Auto Scaling
 
 - Ensuring you have the correct number of EC2 instances available to handle your application load using Auto Scaling Groups.
 - An Auto Scaling group contains a collection of EC2 instances that share similar characteristics and are treated as a logical grouping for the purposes of instance scaling and management.
@@ -48,12 +48,12 @@ Key Components
 - The size of your Auto Scaling group is restricted by capacity limits, which can be resized between the minimum and maximum size limits.
 - The `cooldown period` is a configurable setting that helps ensure to not launch or terminate additional instances before previous scaling activities take effect.
     - EC2 Auto Scaling supports cooldown periods when using simple scaling policies, but not when using target tracking policies, step scaling policies, or scheduled scaling.
-- You can use the default instance warmup to improve CloudWatch metrics used for dynamic scaling. This feature lets your EC2 instances finish warming up before they contribute the usage data.
-- Dynamic scaling can better react to the demand curve of your application if you utilize a target tracking scaling policy based on a custom Amazon SQS queue metric.
+- You can use the default `instance warmup to improve CloudWatch metrics used for dynamic scaling`. This feature lets your EC2 instances finish warming up before they contribute the usage data.
+- `Dynamic scaling` can better react to the demand curve of your application if you utilize a target tracking scaling policy based on a custom Amazon SQS queue metric.
 - Amazon EC2 Auto Scaling marks an instance as unhealthy if the instance is in a state other than running, the system status is impaired, or Elastic Load Balancing reports that the instance failed the health checks.
 
 ### Auto Scaling Default Termination Policy
-- The default termination policy for an Auto Scaling Group is to `automatically terminate a stopped instance`, so unless you've configured it to do otherwise, stopping an instance will result in termination regardless if you wanted that to happen or not. `A new instance will be spun up in its place. `
+- The default termination policy for an Auto Scaling Group is to `automatically terminate a stopped instance`, so unless you've configured it to do otherwise, stopping an instance will result in termination regardless if you wanted that to happen or not. `A new instance will be spun up in its place.`
 - `The default termination policy will spare instances that you tell it in case some servers are running critical systems or applications. `These critical servers are protected from "scale in", which is just the deletion process of instances deemed superfluous to requirements.
 - The default termination policy is designed to help ensure that your network architecture spans Availability Zones evenly. With the default termination policy, the behavior of the Auto Scaling group is as follows
   - If there are instances in multiple Availability Zones, it will terminate an instance from the Availability Zone with the most instances. If there is more than one Availability Zone with the same max number of instances, `it will choose the Availability Zone where instances use the oldest launch configuration.`
@@ -84,3 +84,8 @@ Key Components
 
 - Use IAM to help secure your resources by controlling who can perform AWS Auto Scaling actions.
   > By default, a brand new IAM user has NO permissions to do anything. To grant permissions to call Auto Scaling actions, you attach an IAM policy to the IAM users or groups that require the permissions it grants.
+
+## Auto Scaling Cooldown Period
+- The cooldown period is a configurable setting for your Auto Scaling Group that helps to ensure that it doesn't launch or terminate additional instances before the previous scaling activity takes effect. 
+- After the Auto Scaling Group scales using a policy, it waits for the cooldown period to complete before resuming further scaling activities if needed.
+- The default waiting period is 300 seconds, but this can be modified.
