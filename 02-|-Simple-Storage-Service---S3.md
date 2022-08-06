@@ -41,10 +41,14 @@ Data uploaded into S3 is spread across multiple files and facilities. The files 
 - There are 3 different ways to share S3 buckets across AWS accounts:
 
  > For programmatic access only, use IAM & Bucket Policies to share entire buckets
+
  > For programmatic access only, use ACLs & Bucket Policies to share objects
+
  > For access via the console & the terminal, use cross-account IAM roles
 
-- S3 is a great candidate for static website hosting. When you enable static website hosting for S3 you need both an index.html file and an error.html file. Static website hosting creates a website endpoint that can be accessed via the internet.
+- S3 is a great candidate for `static website hosting`. 
+  - When you enable static website hosting for S3 you need both an index.html file and an error.html file. 
+  - Static website hosting creates a `website endpoint that can be accessed via the internet`.
 - When you upload new files and have versioning enabled, they will not inherit the properties of the previous version. 
 
 ## S3 Storage Classes:
@@ -58,9 +62,9 @@ Data uploaded into S3 is spread across multiple files and facilities. The files 
 
 `S3 Glacier` - low-cost storage class for data archiving. This class is for pure storage purposes where retrieval isn’t needed often at all. Retrieval times range from minutes to hours. There are differing retrieval methods depending on how acceptable the default retrieval times are for you:
 
-     Expedited: 1 - 5 minutes, but this option is the most expensive.
-     Standard: 3 - 5 hours to restore.
-     Bulk: 5 - 12 hours. This option has the lowest cost and is good for a large set of data
+ - `Expedited` 1 - 5 minutes, but this option is the most expensive.
+ - `Standard` 3 - 5 hours to restore.
+ - `Bulk` 5 - 12 hours. This option has the lowest cost and is good for a large set of data
 
 The Expedited duration listed above could possibly be longer during rare situations of unusually high demand across all of AWS. If it is absolutely critical to have quick access to your Glacier data under all circumstances, you must purchase *Provisioned Capacity*. Provisioned Capacity guarantees that Expedited retrievals always work within the time constraints of 1 to 5 minutes.
 
@@ -87,7 +91,7 @@ You can encrypted on the AWS supported server-side in the following ways
 - When versioning is enabled, S3 stores all versions of an object including all writes and even deletes.
 - It is a great feature for implicitly backing up content and for easy rollbacks in case of human error.
 - It can be thought of as analogous to Git.
-- Once versioning is enabled on a bucket, it cannot be disabled - only suspended.
+- Once versioning is enabled on a bucket, it cannot be disabled - `only suspended`
 - Versioning integrates w/ lifecycle rules so you can set rules to expire or migrate data based on their version.
 - Versioning also has MFA delete capability to provide an additional layer of security.
 
@@ -97,7 +101,7 @@ You can encrypted on the AWS supported server-side in the following ways
 - Lifecycle rules can be applied to both current and previous versions of an object.
 
 ## S3 Cross Region Replication
-- Cross region replication only work if versioning is enabled.
+- Cross region replication only work if _versioning is enabled_
 - _When cross region replication is enabled, no pre-existing data is transferred_. Only new uploads into the original bucket are replicated. All subsequent updates are replicated.
 - When you replicate the contents of one bucket to another, you can actually change the ownership of the content if you want. You can also change the storage tier of the new bucket with the replicated content.
 - When files are deleted in the original bucket (via a delete marker as versioning prevents true deletions), those deletes are not replicated.
@@ -106,30 +110,34 @@ You can encrypted on the AWS supported server-side in the following ways
 
 ## S3 Transfer Acceleration
 - Transfer acceleration makes use of the CloudFront network by sending or receiving data at CDN points of presence (called edge locations) rather than slower uploads or downloads at the origin.
+- Transfer Acceleration cannot be disabled, and `can only be suspended`
 - This is accomplished by uploading to a distinct URL for the edge location instead of the bucket itself. This is then transferred over the AWS network backbone at a much faster speed.
 - <a href="https://s3-accelerate-speedtest.s3-accelerate.amazonaws.com/en/accelerate-speed-comparsion.html">You can test transfer acceleration speed directly in comparison to regular uploads.</a>
 
 ## S3 Event Notications
 The Amazon S3 notification feature enables you to receive and send notifications when certain events happen in your bucket. To enable notifications, you must first configure the events you want Amazon S3 to publish (new object added, old object deleted, etc.) and the destinations where you want Amazon S3 to send the event notifications. Amazon S3 supports the following destinations where it can publish events:
 
-`Amazon Simple Notification Service (Amazon SNS)` - A web service that coordinates and manages the delivery or sending of messages to subscribing endpoints or clients.
-
-`Amazon Simple Queue Service (Amazon SQS)`- SQS offers reliable and scalable hosted queues for storing messages as they travel between computers.
-
-`AWS Lambda` - AWS Lambda is a compute service where you can upload your code and the service can run the code on your behalf using the AWS infrastructure. You package up and upload your custom code to AWS Lambda when you create a Lambda function. The S3 event triggering the Lambda function also can serve as the code's input.
+- `Amazon SNS`
+- `Amazon SQS`
+- `AWS Lambda`
 
 ##  S3 and ElasticSearch
 - If you are using S3 to store log files, ElasticSearch provides full search capabilities for logs and can be used to search through data stored in an S3 bucket.
 - You can integrate your ElasticSearch domain with S3 and Lambda. 
-> In this setup, any new logs received by S3 will trigger an event notification to Lambda, which in turn will then run your application      code on the new log data. After your code finishes processing, the data will be streamed into your ElasticSearch domain and be available for observation.
+> In this setup, any new logs received by S3 will trigger an event notification to Lambda, which in turn will then run your application code on the new log data. After your code finishes processing, the data will be streamed into your ElasticSearch domain and be available for observation.
 
 ## Maximizing S3 Read/Write Performance:
-- If the request rate for reading and writing objects to S3 is extremely high, you can use sequential date-based naming for your prefixes to improve performance. Earlier versions of the AWS Docs also suggested to use hash keys or random strings to prefix the object's name.  In such cases, the partitions used to store the objects will be better distributed and therefore will allow better read/write performance on your objects. 
-- If your S3 data is receiving a high number of GET requests from users, you should consider using Amazon CloudFront for performance optimization. By integrating CloudFront with S3, you can distribute content via CloudFront's cache to your users for lower latency and a higher data transfer rate. This also has the added bonus of sending fewer direct requests to S3 which will reduce costs. For example, suppose that you have a few objects that are very popular. CloudFront fetches those objects from S3 and caches them. CloudFront can then serve future requests for the objects from its cache, reducing the total number of GET requests it sends to Amazon S3.
+- If the request rate for reading and writing objects to S3 is extremely high, you can use `sequential date-based naming` for your prefixes to improve performance. 
+  - Earlier versions of the AWS Docs also suggested to use hash keys or random strings to prefix the object's name.  In such cases, the partitions used to store the objects will be better distributed and therefore will allow better read/write performance on your objects. 
+- If your S3 data is receiving a high number of `GET requests` from users, you should `consider using Amazon CloudFront `for performance optimization. 
+- By integrating CloudFront with S3, you can `distribute content via CloudFront's cache to your users for lower latency and a higher data transfer rate`. This also has the added bonus of sending `fewer direct requests to S3 which will reduce costs`
+> For example, suppose that you have a few objects that are very popular. CloudFront fetches those objects from S3 and caches them. CloudFront can then serve future requests for the objects from its cache, reducing the total number of GET requests it sends to Amazon S3.
 - <a href="https://docs.aws.amazon.com/AmazonS3/latest/dev/request-rate-perf-considerations.html "> More information on how to ensure high performance in S3</a>
 
 ## S3 Server Access Logging
-- Server access logging provides detailed records for the requests that are made to a bucket. Server access logs are useful for many applications. For example, access log information can be useful in security and access audits. It can also help you learn about your customer base and better understand your Amazon S3 bill. 
+- Server access logging provides detailed records for the requests that are made to a bucket. 
+- Server access logs are useful for many applications. 
+> For example, access log information can be useful in security and access audits. It can also help you learn about your customer base and better understand your Amazon S3 bill. 
 - `By default, logging is disabled` When logging is enabled, logs are saved to a bucket in the same AWS Region as the source bucket. 
 - Each access log record provides details about a single access request, such as the requester, bucket name, request time, request action, response status, and an error code, if relevant.
 - It works in the following way:
@@ -159,15 +167,15 @@ The Amazon S3 notification feature enables you to receive and send notifications
   - Specify the HTTP method (GET to download the object).
   - Specify the expiration date and time.
   
-- >The pre-signed URLs are valid only for the specified duration and anyone who receives the pre-signed URL within that duration can then access the object.
+> The pre-signed URLs are valid only for the specified duration and anyone who receives the pre-signed URL within that duration can then access the object.
 - The following diagram highlights how Pre-signed URLs work:
 
 ![Screen Shot 2020-06-09 at 8 20 53 PM](https://user-images.githubusercontent.com/13093517/84213482-c6773300-aa8e-11ea-84a1-3c17e14197bc.png)
 
 ## S3 Select
-- S3 Select is an Amazon S3 feature that is designed to pull out only the data you need from an object, which can dramatically improve the performance and reduce the cost of applications that need to access data in S3. 
+- S3 Select is an Amazon S3 feature that is `designed to pull out only the data you need from an object`, which can dramatically improve the performance and reduce the cost of applications that need to access data in S3. 
 - Most applications have to retrieve the entire object and then filter out only the required data for further analysis. S3 Select enables applications to offload the heavy lifting of filtering and accessing data inside objects to the Amazon S3 service. 
-- As an example, let’s imagine you’re a developer at a large retailer and you need to analyze the weekly sales data from a single store, but the data for all 200 stores is saved in a new GZIP-ed CSV every day. 
+> As an example, let’s imagine you’re a developer at a large retailer and you need to analyze the weekly sales data from a single store, but the data for all 200 stores is saved in a new GZIP-ed CSV every day. 
   - Without S3 Select, you would need to download, decompress and process the entire CSV to get the data you needed. 
   - With S3 Select, you can use a simple SQL expression to return only the data from the store you’re interested in, instead of retrieving the entire object. 
 - By reducing the volume of data that has to be loaded and processed by your applications, S3 Select can improve the performance of most applications that frequently access data from S3 by up to 400% because you’re dealing with significantly less data.
