@@ -111,7 +111,7 @@ Simple Notification Service is a pushed-based messaging service that provides a 
   - Monitoring SNS topics using CloudWatch
   - Logging SNS API calls using CloudTrail
   
-## Security
+### Security
   - SNS provides encrypted topics to protect your messages from unauthorized and anonymous access. The encryption takes place on the server side.
   - SNS supports VPC Endpoints via AWS PrivateLink. You can use VPC Endpoints to privately publish messages to SNS topics, from a VPC, without traversing the public internet.
   - Using access control policies, you have detailed control over which endpoints a topic allows, who is able to publish to a topic, and under what conditions.
