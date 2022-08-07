@@ -1,4 +1,3 @@
-
 ## Route53 Simplified
 Amazon Route 53 is a highly available and scalable Domain Name System (DNS) service. You can use Route 53 to perform three main functions in any combination domain registration, DNS routing, and health checking.
 
@@ -16,7 +15,7 @@ Amazon Route 53 is a highly available and scalable Domain Name System (DNS) serv
 - Authoritative name servers store DNS record information, usually a DNS hosting provider or domain registrar like GoDaddy that offers both DNS registration and hosting.
 - There are a multitude of DNS records for Route53. Here are some of the more common ones
 
-| Record Name 	| Description 	|
+ | Record Name 	| Description 	|
 |---	|---	|
 | A records 	| These are the fundamental type of DNS record. The “A” in A records stands for “address”. These records are used by a computer to directly pair a domain name to an IP address. IPv4 and IPv6 are both supported with "AAAA" referring to the IPv6 version. `A URL -> IPv4` and `AAAA URL -> IPv6`. 	|
 | CName records 	| Also referred to as the Canonical Name. These records are used to resolve one domain name to another domain name. <br>  > For example, the domain of the mobile version of a website may be a CName from the domain of the browser version of that same website rather than a separate IP address. This would allow mobile users who visit the site and to receive the mobile version. `CNAME URL -> URL`. 	|
@@ -28,7 +27,7 @@ Amazon Route 53 is a highly available and scalable Domain Name System (DNS) serv
 - You can create health checks to send you a Simple Notification if any issues arise with your DNS setup.
 - Further, Route53 health checks can be used for any AWS endpoint that can be accessed via the Internet. This makes it an ideal option for monitoring the health of your AWS endpoints.
 
-### Route53 Routing Policies
+## Route53 Routing Policies
 - When you create a record, you choose a routing policy, which determines how Amazon Route 53 responds to DNS queries. The routing policies available are
   - Simple Routing
   - Weighted Routing
@@ -67,7 +66,7 @@ Amazon Route 53 is a highly available and scalable Domain Name System (DNS) serv
   - but Multivalue Routing allows you to `put health checks on each record set`. 
   - This ensures then that only a healthy IP will be randomly returned rather than any IP.
 
-### Route 53 Health Checks
+## Route 53 Health Checks
 - Create a health check and specify values that define how you want the health check to work, such as:
     - The IP address or domain name of the endpoint that you want Route 53 to monitor.
     - The protocol that you want Route 53 to use to perform the check: HTTP, HTTPS, or TCP.
@@ -76,14 +75,14 @@ Amazon Route 53 is a highly available and scalable Domain Name System (DNS) serv
 - You can configure a health check to `check the health of one or more other health checks`.
 - You can configure a health check to `check the status of a CloudWatch alarm so that you can be notified on the basis of a broad range of criteria.`
 
-### Using Traffic Flow to Route DNS Traffic
+## Using Traffic Flow to Route DNS Traffic
 
 - You use the visual editor to create a traffic policy. A traffic policy includes information about the routing configuration that you want to create:
     - the routing policies that you want to use
     - resources that you want to route DNS traffic to, such as the IP address of each EC2 instance and the domain name of each ELB load balancer.
 - Create a policy record where you specify the hosted zone in which you want to create the configuration that you defined in your traffic policy. It’s also where you specify the DNS name that you want to associate the configuration with.
 
-### Route 53 Resolvers
+## Route 53 Resolvers
 
 - Resolver answers DNS queries for VPC domain names such as domain names for EC2 instances or ELB load balancers, and performs recursive lookups against public name servers for all other domain names.
 - DNS resolvers on your network can forward DNS queries to Resolver in a specified VPC. You can also configure Resolver to forward queries that it receives from EC2 instances in your VPCs to DNS resolvers on your network.
@@ -92,7 +91,7 @@ Amazon Route 53 is a highly available and scalable Domain Name System (DNS) serv
 - To forward DNS queries that originate on EC2 instances in one or more VPCs to your network, you create an outbound endpoint and one or more rules.
 - Route 53 Resolver DNS Firewall is a managed firewall that lets you block DNS queries made from known malicious domains and allow queries from trusted domains. This is achieved through the use of “blocklists” and “allowlists”.
 
-### Route 53 Health Checks and DNS Failover
+## Route 53 Health Checks and DNS Failover
 
 - Each health check that you create can monitor one of the following:
     - The health of a specified resource, such as a web server
@@ -118,12 +117,12 @@ Amazon Route 53 is a highly available and scalable Domain Name System (DNS) serv
 - `You can also use weighted records for active-passive failover`, with caveats.
 - You can configure Amazon Route 53 to log information about the queries that Route 53 receives. Query logging is available only for public hosted zones.
 
-### Authentication and Access Control
+## Authentication and Access Control
 
 - Authenticate with IAM before allowing to perform any operation on Route 53 resources.
 - Every AWS resource is owned by an AWS account, and permissions to create or access a resource are governed by permissions policies. A permissions policy specifies who has access to what.
 
-### Monitoring
+## Monitoring
 - The Route 53 dashboard provides detailed information about the status of your domain registrations, including:
     - Status of new domain registrations
     - Status of domain transfers to Route 53
