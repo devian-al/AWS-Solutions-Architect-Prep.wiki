@@ -142,7 +142,7 @@ VPC lets you provision a logically isolated section of the AWS cloud where you c
 - You can only have one IGW per VPC.
 - `Summary` IGW connects *your VPC with the internet*.
 
-### Virtual Private Networks (VPNs)
+## Virtual Private Networks (VPNs)
 - VPCs can also serve as a bridge between your corporate data center and the AWS cloud. 
 - With a VPC Virtual Private Network (VPN), your VPC becomes an extension of your on-prem environment.
 - Naturally, your instances that you launch in your VPC can't communicate with your own on-premise servers. You can allow the access by first
@@ -159,7 +159,7 @@ VPC lets you provision a logically isolated section of the AWS cloud where you c
 - `Summary` VPNs connect your *on-prem with your VPC* over the internet.
 
 
-### AWS DirectConnect
+## AWS DirectConnect
 - Direct Connect is an AWS service that establishes a dedicated network connection between your premises and AWS. You can create this private connectivity to reduce network costs, increase bandwidth, and provide more consistent network experience compared to regular internet-based connections.
 - The use case for Direct Connect is high throughput workloads or if you need a stable or reliable connection
 - VPN connects to your on-prem over the internet and `DirectConnect connects to your on-prem off through a private tunnel.`
@@ -174,7 +174,7 @@ VPC lets you provision a logically isolated section of the AWS cloud where you c
 - 
 ![](https://d1.awsstatic.com/Networking/direct-connect/SiteLink.f18c21ea71ea11fadc4d69e07acfc26d1208f31d.png)
 
-### VPC Endpoints
+## VPC Endpoints
 - VPC Endpoints ensure that you can connect your VPC to supported AWS services without requiring an internet gateway, NAT device, VPN connection, or AWS Direct Connect. Traffic between your VPC and other AWS services stay within the Amazon ecosystem and these Endpoints are virtual devices that are HA and without bandwidth constraints. 
 - These work basically by attaching an ENI to an EC2 instance that can easily communicate to a wide range of AWS services.
 - `Gateway Endpoints` rely on creating entries in a route table and pointing them to private endpoints `used for S3 or DynamoDB.` 
@@ -187,7 +187,7 @@ VPC lets you provision a logically isolated section of the AWS cloud where you c
 - `Summary` VPC Endpoints connect your *VPC with AWS services* through a non-public tunnel.
 ![](https://docs.aws.amazon.com/vpc/latest/privatelink/images/privatelink-concepts.png)
 
-### AWS PrivateLink
+## AWS PrivateLink
 - AWS PrivateLink simplifies the security of data shared with cloud-based applications by eliminating the exposure of data to the public Internet. AWS PrivateLink provides private connectivity between different VPCs, AWS services, and on-premises applications, securely on the Amazon network.
 - It's similar to the AWS Direct Connect service in that it establishes private connections to the AWS cloud, except Direct Connect links on-premises environments to AWS. PrivateLink, on the other hand, secures traffic from VPC environments which are already in AWS.
 - This is useful because different AWS services often talk to each other over the internet. If you do not want that behavior and instead want AWS services to only communicate within the AWS network, use AWS PrivateLink. By not traversing the Internet, PrivateLink reduces the exposure to threat vectors such as brute force and distributed denial-of-service attacks. 
@@ -197,7 +197,7 @@ VPC lets you provision a logically isolated section of the AWS cloud where you c
 - Remember that AWS PrivateLink applies to Applications/Services communicating with each other within the AWS network. For VPCs to communicate with each other within the AWS network, use VPC Peering.
 - `Summary` AWS PrivateLink connects your *AWS services with other AWS services* through a non-public tunnel.
 
-### VPC Peering
+## VPC Peering
 - VPC peering allows you to connect one VPC with another via a direct network route using the Private IPs belonging to both. With VPC peering, instances in different VPCs behave as if they were on the same network.
 - You can create a VPC peering connection between your own VPCs, regardless if they are in the same region or not, and with a VPC in an entirely different AWS account.
 - VPC Peering is usually done in such a way that there is one central VPC that peers with others. Only the central VPC can talk to the other VPCs.
@@ -231,7 +231,7 @@ VPC lets you provision a logically isolated section of the AWS cloud where you c
   - DHCP traffic
   - Query requests to the AWS DNS server
   
-  ### AWS Global Accelerator
+## AWS Global Accelerator
 - AWS Global Accelerator accelerates connectivity to improve performance and availability for users. Global Accelerator sits on top of the AWS backbone and directs traffic to optimal endpoints worldwide. By default, Global Accelerator provides you two static IP addresses that you can make use of.
 - Global Accelerator helps reduce the number of hops to get to your AWS resources. Your users just need to make it to an edge location and once there, everything will remain internal to the AWS global network. Normally, it takes many networks to reach the application in full and paths to and from the application may vary. With each hop, there is risk involved either in security or in failure.
 
