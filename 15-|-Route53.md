@@ -15,7 +15,8 @@ Amazon Route 53 is a highly available and scalable Domain Name System (DNS) serv
 - In summary Browser -> TLD -> NS -> SOA -> DNS record. The pipeline reverses when the correct DNS record is found.
 - Authoritative name servers store DNS record information, usually a DNS hosting provider or domain registrar like GoDaddy that offers both DNS registration and hosting.
 - There are a multitude of DNS records for Route53. Here are some of the more common ones
- | Record Name 	| Description 	|
+
+| Record Name 	| Description 	|
 |---	|---	|
 | A records 	| These are the fundamental type of DNS record. The “A” in A records stands for “address”. These records are used by a computer to directly pair a domain name to an IP address. IPv4 and IPv6 are both supported with "AAAA" referring to the IPv6 version. `A URL -> IPv4` and `AAAA URL -> IPv6`. 	|
 | CName records 	| Also referred to as the Canonical Name. These records are used to resolve one domain name to another domain name. <br>  > For example, the domain of the mobile version of a website may be a CName from the domain of the browser version of that same website rather than a separate IP address. This would allow mobile users who visit the site and to receive the mobile version. `CNAME URL -> URL`. 	|
