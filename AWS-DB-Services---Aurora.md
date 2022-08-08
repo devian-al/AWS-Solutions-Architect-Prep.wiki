@@ -19,7 +19,7 @@ Aurora is the AWS flagship DB known to combine the performance and availability 
   >`In RDS, the multi-AZ standby cannot be configured to be a read endpoint and only read replicas can serve that function.`
 
 - With Aurora replication, you can have `up to fifteen copies`. 
-    - If you want downstream MySQL or PostgreSQL as you replicated copies, then you can only have 5 or 1.
+    - If you want downstream MySQL (1) or PostgreSQL (5) as you replicated copies
 - Automated failover is only possible with Aurora read replication
 - `Automated backups are always enabled on Aurora instances and backups don’t impact DB performance.`
 -  You can also take `snapshots which also don’t impact performance.` Your snapshots can be shared across AWS accounts.
