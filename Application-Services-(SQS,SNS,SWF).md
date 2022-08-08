@@ -201,6 +201,7 @@ The SWF pipeline is composed of three different worker applications that help to
   - Use Step Functions to `combine multiple AWS Lambda functions into responsive serverless applications` and microservices, without having to write code for workflow logic, parallel processes, error handling, timeouts or retries.
   - You can also orchestrate data and services that run on Amazon EC2 instances, containers, or on-premises servers.
 
+![](https://d1.awsstatic.com/product-marketing/Step%20Functions/product-page-diagram_Step-Functions_How-it-Works%401.5x.629e791682ee3267979ca16473be24af289aca57.png)
 ## Differences
 ---
 Amazon SWF vs AWS Step Functions | AWS Step Functions vs Amazon SQS | Amazon SQS vs AWS SWF
