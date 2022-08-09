@@ -21,6 +21,11 @@ The AWS CDN service is called CloudFront. It serves up cached content and assets
     - Enable CloudFront access logs. 
     - Capture requests that are sent to the CloudFront API.
 - `An Origin Access Identity (OAI)` is used for sharing private content via CloudFront. The OAI is a virtual user that will be used to give your CloudFront distribution permission to fetch a private object from your origin (e.g. S3 bucket).
+- Using headers to control cache duration
+  - The `Cache-Control` and `Expires` headers control how long objects stay in the cache. 
+  - The `Cache-Control max-age` directive lets you specify how long (in seconds) you want an object to remain in the cache before  CloudFront gets the object again from the origin server. 
+  - The minimum expiration time CloudFront supports is 0 seconds for web distributions and 3600 seconds for RTMP distributions.
+
 
 ## CloudFront Signed URLs and Signed Cookies
 - CloudFront signed URLs and signed cookies provide the same basic functionality they `allow you to control who can access your content`. 
