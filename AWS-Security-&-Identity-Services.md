@@ -146,6 +146,7 @@ AWS WAF is a web application that lets you allow or block the HTTP(s) requests t
   - Any presence of a script (likely a cross-site scripting attempt)
 - You can also use NACLs to block malicious IP addresses, prevent SQL injections / XSS, and block requests from specific countries. However, it is good form to practice defense in depth. 
 - Denying or blocking malicious users at the WAF level has the added advantage of protecting your AWS ecosystem at its outermost border.
+- A rate-based rule tracks the rate of requests for each originating IP address and triggers the rule action on IPs with rates that go over a limit. You set the limit as the number of requests per 5-minute time span. You can use this type of rule to put a temporary block on requests from an IP address that's sending excessive requests.
 
 ## AWS KMS
 - A managed service that makes it easy for you to create and control the encryption keys used to encrypt your data. `The master keys that you create in AWS KMS are protected by FIPS 140-2 validated cryptographic modules. `
