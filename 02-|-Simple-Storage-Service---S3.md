@@ -181,6 +181,16 @@ The Amazon S3 notification feature enables you to receive and send notifications
 - By reducing the volume of data that has to be loaded and processed by your applications, S3 Select can improve the performance of most applications that frequently access data from S3 by up to 400% because you’re dealing with significantly less data.
 - You can also use `S3 Select for Glacier`.
 
+## S3 Access Points
+- Named network endpoints attached to buckets that can be used to perform operations such as `GetObject' and `PutObject`
+- Simplifies data access for any AWS service or customer application that stores data in S3
+- Each AP has distinct permissions and network controls that S3 applies for any request made via the AP
+- Each AP enforces customized access point policy that works in conjunction with the bucket policy attached to the bucket
+- Can be configured to accept requests only from a VPC to restrict S3 data access to private network
+- custom block public access can be configured
+- S3 Multi-Region Access Point can be used to provide global endpoint that applications can use to fulfill requests from S3 buckets located in multiple AWS Regions
+-  S3 Multi-Region APs use AWS Global Accelerator
+
 ## Networking
 - `Hosted-style access`
   - Amazon S3 routes any virtual hosted–style requests to the US East (N. Virginia) region by default if you use the endpoint s3.amazonaws.com, instead of the region-specific endpoint.
