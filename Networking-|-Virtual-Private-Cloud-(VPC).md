@@ -259,3 +259,5 @@ AWS Transit Gateway deploys an elastic network interface within VPC subnets, whi
    - During attachment creation, resources within a particular Availability Zone can reach a transit gateway only if a subnet is enabled within the same zone. 
    - If a subnet route table includes a route to the transit gateway, traffic is only forwarded to the transit gateway if the transit gateway has an attachment in the subnet of the same Availability Zone.
    - Intra-region peering connections are supported. You can have different transit gateways in different Regions.
+
+![image](https://user-images.githubusercontent.com/33105405/183564105-59966f31-d860-49e1-9bd7-d57b81dba650.png)
