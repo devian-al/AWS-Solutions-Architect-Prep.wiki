@@ -244,3 +244,17 @@ VPC lets you provision a logically isolated section of the AWS cloud where you c
 - Route53's latency based routing might also appear similar to Global Accelerator, but Route 53 is for simply helping choose which region for the user to use. Route53 has nothing to do with actually providing a fast network path.
 - Global Accelerator also provides fast regional failover.
 
+## Transit Gateways
+A transit gateway is a network transit hub that you can use to interconnect your virtual private clouds (VPCs) and on-premises networks. As your cloud infrastructure expands globally, inter-Region peering connects transit gateways together using the AWS Global Infrastructure. Your data is automatically encrypted and never travels over the public internet.
+
+A transit gateway attachment is both a source and a destination of packets. You can attach the following resources to your transit gateway:
+- One or more VPCs.
+- One or more VPN connections
+- One or more AWS Direct Connect gateways
+- One or more Transit Gateway Connect attachments
+- One or more transit gateway peering connections
+AWS Transit Gateway deploys an elastic network interface within VPC subnets, which is then used by the transit gateway to route traffic to and from the chosen subnets. 
+   - You must have at least one subnet for each Availability Zone, which then enables traffic to reach resources in every subnet of that zone. 
+   - During attachment creation, resources within a particular Availability Zone can reach a transit gateway only if a subnet is enabled within the same zone. 
+   - If a subnet route table includes a route to the transit gateway, traffic is only forwarded to the transit gateway if the transit gateway has an attachment in the subnet of the same Availability Zone.
+   - Intra-region peering connections are supported. You can have different transit gateways in different Regions.
