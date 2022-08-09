@@ -253,6 +253,7 @@ A transit gateway attachment is both a source and a destination of packets. You 
 - One or more AWS Direct Connect gateways
 - One or more Transit Gateway Connect attachments
 - One or more transit gateway peering connections
+
 AWS Transit Gateway deploys an elastic network interface within VPC subnets, which is then used by the transit gateway to route traffic to and from the chosen subnets. 
    - You must have at least one subnet for each Availability Zone, which then enables traffic to reach resources in every subnet of that zone. 
    - During attachment creation, resources within a particular Availability Zone can reach a transit gateway only if a subnet is enabled within the same zone. 
