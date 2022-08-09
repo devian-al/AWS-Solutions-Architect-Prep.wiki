@@ -68,6 +68,25 @@ Key Components
     - ClosestToNextInstanceHour – Terminate instances that are closest to the next billing hour.
   > An instance can be temporarily removed from an Auto Scaling group by changing its state from InService into Standby.
 
+## Autoscaling ECS
+
+**Metrics available for instances**
+ - CPU Utilization
+ - Disk Reads
+ - Disk Read Operations
+ - Disk Writes
+ - Disk Write Operations
+ - Network In
+ - Network Out
+ - Status Check Failed (Any)
+ - Status Check Failed (Instance)
+ - Status Check Failed (System)
+
+**Metrics available for ECS Service***
+ - ECSServiceAverageCPUUtilization — Average CPU utilization of the service.
+ - ECSServiceAverageMemoryUtilization — Average memory utilization of the service.
+ - ALBRequestCountPerTarget — Number of requests completed per target in an Application Load Balancer target group.
+
 ### Monitoring
 
 - Health checks – identifies any instances that are unhealthy
