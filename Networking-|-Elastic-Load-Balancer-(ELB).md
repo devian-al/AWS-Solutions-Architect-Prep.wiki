@@ -13,6 +13,7 @@ When an EC2 instance behind an ELB fails a health check, the ELB stops sending t
   - Network LBs
   - Classic LBs.
 - `Application LBs` are best suited for HTTP(S) traffic and they balance load on *layer 7*. They are intelligent enough to be application aware and Application Load Balancers also support `path-based routing, host-based routing and support for containerized applications`. 
+   - can route a request to a service based on the content of the request such as Host field, Path URL, HTTP header, HTTP method, Query string, or Source IP address. Path-based routing allows you to route a client request based on the URL path of the HTTP header. Each path condition has one path pattern. If the URL in a request matches the path pattern in a listener rule exactly, the request is routed using that rule
   
   > As an example, if you change your web browser’s language into French, an Application LB has visibility of the metadata it receives from your browser which contains details about the language you use. To optimize your browsing experience, it will then route you to the French-language servers on the backend behind the LB. You can also create advanced request routing, moving traffic into specific servers based on rules that you set yourself for specific cases.
 - `Network LBs` are best suited for TCP traffic where performance is required and they balance load on layer 4. They are capable of managing millions of requests per second while maintaining extremely low latency.
